@@ -1,43 +1,65 @@
-# Pavley's 20th Birthday Animation
+# Birthday Animation
 
-A fullscreen Python animation in three acts: a biometric-style scan, a nostalgic photo reel, and a birthday celebration with a cake, fireworks, floating memories, and a birthday message.
+A fullscreen Python desktop animation presented in three acts: a biometric-style scan sequence, a nostalgic photo slideshow, and a birthday celebration with a cake animation, fireworks, and on-screen messages.
 
-## Run it on Windows
+## Features
 
-Install the dependencies:
+- Fullscreen presentation flow.
+- Three-part animated sequence.
+- Numbered photo slideshow with blurred-background fitting to preserve the main image.
+- Celebration effects, including fireworks and floating visual elements.
+- Optional animated cake asset with an application fallback.
+- Optional face-detection data; the launcher includes a fallback for OpenCV builds that do not expose the expected cascade-classifier API.
+- Keyboard controls for navigating and restarting the sequence.
+
+## Technology Stack
+
+- Python
+- OpenCV
+- CustomTkinter
+- Pillow
+- NumPy
+- Requests
+
+## Requirements
+
+- Windows is the documented target environment.
+- Python 3.14 is used by the current GitHub Actions smoke-test workflow.
+- Install the packages listed in `requirements.txt`.
+
+## Run on Windows
 
 ```powershell
 py -3.14 -m pip install -r requirements.txt
-```
-
-Then start the animation:
-
-```powershell
 py -3.14 birthday_upgrade.py
 ```
 
-The app opens fullscreen by default.
-
-## Files
-
-- `birthday_upgrade.py` — safe launcher with Pavley's settings and an OpenCV compatibility fallback.
-- `birthday_upgrade_original.py` — the original full animation implementation, preserved unchanged.
-- `1.jpg` through `15.jpg` — photos shown in numerical order during the main slideshow.
-- `3d_cake.gif` — optional custom cake animation; the program has a built-in cake fallback.
-- `haarcascade_frontalface_default.xml` — optional face detector data.
-
-The slideshow preserves the full photo over a blurred background, rather than cropping the main photo to fill the screen. Small decorative memory panes in the celebration may be square-cropped intentionally.
-
-## OpenCV compatibility
-
-Some OpenCV builds do not expose `cv2.CascadeClassifier`. The launcher detects that situation and continues with a centered scan box rather than crashing. Face tracking is optional; the slideshow and celebration still run.
+The application opens in fullscreen mode by default.
 
 ## Controls
 
 | Key | Action |
-| --- | --- |
+|---|---|
 | `SPACE` | Skip to the next act |
 | `R` | Restart the sequence |
 | `ESC` or `Q` | Quit |
 
-Settings such as the display name, handle, age shown in the scanner, photo order, fullscreen mode, and birthday message are set in `birthday_upgrade.py`.
+## Main Files
+
+- `birthday_upgrade.py` — launcher and project settings.
+- `birthday_upgrade_original.py` — original animation implementation.
+- `1.jpg` through `15.jpg` — slideshow images in numerical order.
+- `3d_cake.gif` — optional cake animation asset.
+- `haarcascade_frontalface_default.xml` — optional face-detection data.
+
+## Automated Validation
+
+The repository includes a GitHub Actions smoke-test workflow that installs the Python dependencies, compiles the Python files, and exercises selected application behavior in a headless environment.
+
+## Privacy Note
+
+This repository contains image files used by the slideshow. Review every bundled image and confirm you have permission to publish it before sharing the repository publicly.
+
+---
+
+**Author:** [Pavley Mousa](https://github.com/pavley-mousa)
